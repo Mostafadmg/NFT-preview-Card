@@ -1,0 +1,250 @@
+/* Universal Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* CSS Custom Properties - Colors */
+:root {
+  /* Base Colors */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* Blue Variants */
+  --blue-950: #0d192c;
+  --blue-900: #15263f;
+  --blue-800: #2e405a;
+  --blue-500: #8bacd9;
+
+  /* Cyan */
+  --cyan-400: #00fff8;
+
+  /* Spacing System */
+  --spacing-0: 0px;
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  background-color: var(--blue-950);
+  color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.equ-img {
+  height: 18.875rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: block;
+  width: 100%;
+}
+
+/* Image Container for Hover Effect */
+.image-container {
+  position: relative;
+  display: inline-block;
+}
+
+.image-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--cyan-400);
+  border-radius: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  cursor: pointer;
+}
+.image-container::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3rem;
+  height: 3rem;
+  background-image: url("./images/icon-view.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.image-container:hover::before {
+  opacity: 0.5;
+}
+
+.image-container:hover::after {
+  opacity: 1;
+}
+.card {
+  border-radius: 0.9375rem;
+  background: var(--colors-blue-900, #15263f);
+  box-shadow: 0 25px 50px 0 rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  align-items: center;
+  padding: var(--spacing-300, 1.5rem);
+  width: 21.875rem;
+  height: 37.25rem;
+}
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-300, 1.5rem);
+  align-self: stretch;
+}
+
+.title-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-200, 1rem);
+  align-self: stretch;
+}
+
+.title-description h1 {
+  color: var(--colors-white, #fff);
+  font-feature-settings: "liga" off, "clig" off;
+
+  /* Heading */
+  font-family: Outfit;
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.title-description p {
+  color: var(--colors-blue-500, #8bacd9);
+  font-feature-settings: "liga" off, "clig" off;
+
+  /* Body */
+  font-family: Outfit;
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1.625rem; /* 144.444% */
+}
+
+.info-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.time-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-100);
+  flex-shrink: 1;
+}
+.time-info p {
+  color: var(--colors-blue-500, #8bacd9);
+  font-feature-settings: "liga" off, "clig" off;
+
+  /* Caption */
+  font-family: Outfit;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.price-info {
+  color: var(--colors-cyan-400, #00fff8);
+  font-feature-settings: "liga" off, "clig" off;
+
+  /* Caption (Bold) */
+  font-family: "Outfit";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.etherium {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.card-info img {
+  width: 2.0625rem;
+  height: 2.0625rem;
+  border-radius: 2.0625rem;
+  border: 1px solid var(--colors-white, #fff);
+  background: url(<path-to-image>) lightgray 50% / cover no-repeat;
+}
+
+.card-info {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--spacing-200);
+}
+
+.avatar-info {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--spacing-100);
+}
+
+.card-info p:nth-child(1) {
+  color: var(--colors-blue-500, #8bacd9);
+  font-feature-settings: "liga" off, "clig" off;
+
+  /* Caption */
+  font-family: Outfit;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.card-info p:nth-child(2) {
+  color: var(--colors-white, #fff);
+  font-feature-settings: "liga" off, "clig" off;
+
+  /* Caption */
+  font-family: Outfit;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  /* Styles for the 2nd p */
+}
